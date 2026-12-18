@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="pt-BR" class="dark">
 <head>
@@ -309,35 +309,40 @@
                 </div>
                 <div id="famosos-list" class="space-y-2.5"></div>
                 <div id="famosos-result" class="hidden bg-zt-card border border-zt-cyan/50 rounded-2xl p-4 space-y-3 shadow-[0_0_24px_rgba(0,194,255,0.12)]">
-                    <div class="flex items-center justify-between">
+                    <div class="flex items-center justify-between gap-2">
                         <div>
                             <p class="text-[10px] font-bold tracking-widest text-zt-cyan uppercase">SENSI GERADA</p>
                             <h3 id="famosos-result-nome" class="text-sm font-extrabold text-white"></h3>
                         </div>
-                        <button onclick="copiarSensiGerada()" class="px-3 py-1.5 rounded-lg border border-zt-cyan/60 bg-zt-cyan/10 text-zt-cyan text-[11px] font-bold hover:bg-zt-cyan/20 active:scale-95 transition-all">
-                            copiar
-                        </button>
+                        <div class="flex items-center gap-1.5">
+                            <button onclick="gerarSensiAleatoriaFamoso()" class="px-3 py-1.5 rounded-lg border border-zt-border bg-[#0B1628] text-sky-200 text-[11px] font-bold hover:border-zt-cyan/60 active:scale-95 transition-all">
+                                aleatória
+                            </button>
+                            <button onclick="copiarSensiGerada()" class="px-3 py-1.5 rounded-lg border border-zt-cyan/60 bg-zt-cyan/10 text-zt-cyan text-[11px] font-bold hover:bg-zt-cyan/20 active:scale-95 transition-all">
+                                copiar
+                            </button>
+                        </div>
                     </div>
-                    <div class="grid grid-cols-2 gap-2 text-center">
-                        <div class="bg-[#0B1628] border border-zt-border rounded-xl py-2.5 px-2">
-                            <span class="block text-[10px] text-zt-textMuted font-semibold uppercase">Geral</span>
-                            <span id="gen-geral" class="text-lg font-black text-zt-cyan">0</span>
+                    <div class="grid grid-cols-5 gap-1.5 text-center">
+                        <div class="bg-[#071222] border border-zt-border rounded-xl py-2 px-1">
+                            <p class="text-[9px] text-zt-textMuted uppercase">Geral</p>
+                            <p id="gen-geral" class="text-xs font-extrabold text-white">0</p>
                         </div>
-                        <div class="bg-[#0B1628] border border-zt-border rounded-xl py-2.5 px-2">
-                            <span class="block text-[10px] text-zt-textMuted font-semibold uppercase">Red Dot</span>
-                            <span id="gen-reddot" class="text-lg font-black text-zt-cyan">0</span>
+                        <div class="bg-[#071222] border border-zt-border rounded-xl py-2 px-1">
+                            <p class="text-[9px] text-zt-textMuted uppercase">Red Dot</p>
+                            <p id="gen-reddot" class="text-xs font-extrabold text-white">0</p>
                         </div>
-                        <div class="bg-[#0B1628] border border-zt-border rounded-xl py-2.5 px-2">
-                            <span class="block text-[10px] text-zt-textMuted font-semibold uppercase">Mira 2x</span>
-                            <span id="gen-mira2x" class="text-lg font-black text-zt-cyan">0</span>
+                        <div class="bg-[#071222] border border-zt-border rounded-xl py-2 px-1">
+                            <p class="text-[9px] text-zt-textMuted uppercase">2x</p>
+                            <p id="gen-mira2x" class="text-xs font-extrabold text-white">0</p>
                         </div>
-                        <div class="bg-[#0B1628] border border-zt-border rounded-xl py-2.5 px-2">
-                            <span class="block text-[10px] text-zt-textMuted font-semibold uppercase">Mira 4x</span>
-                            <span id="gen-mira4x" class="text-lg font-black text-zt-cyan">0</span>
+                        <div class="bg-[#071222] border border-zt-border rounded-xl py-2 px-1">
+                            <p class="text-[9px] text-zt-textMuted uppercase">4x</p>
+                            <p id="gen-mira4x" class="text-xs font-extrabold text-white">0</p>
                         </div>
-                        <div class="col-span-2 bg-[#0B1628] border border-zt-cyan/40 rounded-xl py-2.5 px-2 flex items-center justify-center gap-2">
-                            <span class="text-[10px] text-zt-textMuted font-semibold uppercase">DPI</span>
-                            <span id="gen-dpi" class="text-lg font-black text-zt-cyan">0</span>
+                        <div class="bg-[#071222] border border-zt-border rounded-xl py-2 px-1">
+                            <p class="text-[9px] text-zt-textMuted uppercase">DPI</p>
+                            <p id="gen-dpi" class="text-xs font-extrabold text-zt-cyan">0</p>
                         </div>
                     </div>
                 </div>
@@ -424,7 +429,7 @@
         const famososPresets = [
             { nome: 'Zangão 7️⃣', desc: 'DPI 850 • Geral 200, 2x 140 e 4x 100', geral: 200, reddot: 0, mira2x: 140, mira4x: 100, dpi: 850, fixed: true },
             { nome: 'Vini top', desc: 'DPI 500 • 2x alta e 4x firme', geral: 120, reddot: 0, mira2x: 199, mira4x: 130, dpi: 500, fixed: true },
-            { nome: '7', desc: 'Movimentação rápida + 2x precisa', geral: 200, reddot: 0, mira2x: 200, mira4x: 0, dpi: 420, fixed: true }
+            { nome: '7', desc: 'DPI 420 • Geral 200, Red Dot 0, 2x 200 e 4x 0', geral: 200, reddot: 0, mira2x: 200, mira4x: 0, dpi: 420, fixed: true }
         ];
 
         // Chave mestre ON / OFF (suporta arrastar com dedo/mouse)
@@ -689,10 +694,10 @@
                 state.lastDpi = p.dpi;
             } else {
                 state.sensi = {
-                    geral: rand(175, 200),
-                    reddot: rand(130, 190),
-                    mira2x: rand(120, 180),
-                    mira4x: rand(110, 170)
+                    geral: rand(165, 200),
+                    reddot: rand(0, 190),
+                    mira2x: rand(120, 200),
+                    mira4x: rand(0, 180)
                 };
                 state.lastDpi = rand(411, 960);
             }
@@ -709,6 +714,27 @@
             document.getElementById('gen-dpi').textContent = state.lastDpi;
 
             showToast(p.fixed ? `Sensi do "${p.nome}" aplicada!` : `Sensi + DPI geradas para "${p.nome}"!`, 'success');
+        }
+
+        function gerarSensiAleatoriaFamoso() {
+            const rand = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+            state.sensi = {
+                geral: rand(165, 200),
+                reddot: rand(0, 190),
+                mira2x: rand(120, 200),
+                mira4x: rand(0, 180)
+            };
+            state.lastDpi = rand(411, 960);
+            syncAllSliders();
+            saveState();
+
+            document.getElementById('famosos-result').classList.remove('hidden');
+            document.getElementById('gen-geral').textContent = state.sensi.geral;
+            document.getElementById('gen-reddot').textContent = state.sensi.reddot;
+            document.getElementById('gen-mira2x').textContent = state.sensi.mira2x;
+            document.getElementById('gen-mira4x').textContent = state.sensi.mira4x;
+            document.getElementById('gen-dpi').textContent = state.lastDpi;
+            showToast('Nova sensi aleatória gerada!', 'success');
         }
 
         function copiarSensiGerada() {
