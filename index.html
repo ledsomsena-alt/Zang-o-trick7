@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR" class="dark">
 <head>
@@ -399,9 +400,9 @@
             master: false,
             deviceId: 'zangao_' + Math.floor(100000 + Math.random() * 900000),
             hz: '90 hz',
-            sensi: { geral: 192, reddot: 135, mira2x: 129, mira4x: 116 },
+            sensi: { geral: 200, reddot: 0, mira2x: 140, mira4x: 100 },
             quick: { calibradorMira: false, precision50: false, tirarTremedeira: false },
-            lastDpi: 600,
+            lastDpi: 850,
             lastFamosoNome: ''
         };
 
@@ -421,9 +422,9 @@
         })();
 
         const famososPresets = [
-            { nome: 'Zangão 7️⃣', desc: 'Rush pesado e capa de perto', geral: 198, reddot: 168, mira2x: 152, mira4x: 140 },
-            { nome: 'Vini top', desc: 'Equilíbrio total p/ X1 e ranqueada', geral: 190, reddot: 150, mira2x: 142, mira4x: 130 },
-            { nome: '7', desc: 'Movimentação rápida + 2x precisa', geral: 200, reddot: 175, mira2x: 160, mira4x: 145 }
+            { nome: 'Zangão 7️⃣', desc: 'DPI 850 • Geral 200, 2x 140 e 4x 100', geral: 200, reddot: 0, mira2x: 140, mira4x: 100, dpi: 850, fixed: true },
+            { nome: 'Vini top', desc: 'DPI 500 • 2x alta e 4x firme', geral: 120, reddot: 0, mira2x: 199, mira4x: 130, dpi: 500, fixed: true },
+            { nome: '7', desc: 'Movimentação rápida + 2x precisa', geral: 200, reddot: 0, mira2x: 200, mira4x: 0, dpi: 420, fixed: true }
         ];
 
         // Chave mestre ON / OFF (suporta arrastar com dedo/mouse)
@@ -667,7 +668,6 @@
                 <div class="bg-zt-card border border-zt-border rounded-2xl p-4 flex items-center justify-between gap-3">
                     <div>
                         <h3 class="text-sm font-bold text-white">${p.nome}</h3>
-                        <p class="text-[11px] text-zt-textMuted">${p.desc}</p>
                     </div>
                     <button onclick="applyFamoso(${idx})" class="shrink-0 px-3.5 py-2 rounded-xl border border-zt-cyan/60 bg-zt-cyan/10 text-zt-cyan text-xs font-bold hover:bg-zt-cyan/20 active:scale-95 transition-all">
                         usar
@@ -679,13 +679,23 @@
         function applyFamoso(idx) {
             const p = famososPresets[idx];
             const rand = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
-            state.sensi = {
-                geral: rand(175, 200),
-                reddot: rand(130, 190),
-                mira2x: rand(120, 180),
-                mira4x: rand(110, 170)
-            };
-            state.lastDpi = rand(411, 960);
+            if (p.fixed) {
+                state.sensi = {
+                    geral: p.geral,
+                    reddot: p.reddot,
+                    mira2x: p.mira2x,
+                    mira4x: p.mira4x
+                };
+                state.lastDpi = p.dpi;
+            } else {
+                state.sensi = {
+                    geral: rand(175, 200),
+                    reddot: rand(130, 190),
+                    mira2x: rand(120, 180),
+                    mira4x: rand(110, 170)
+                };
+                state.lastDpi = rand(411, 960);
+            }
             state.lastFamosoNome = p.nome;
             syncAllSliders();
             saveState();
@@ -698,12 +708,12 @@
             document.getElementById('gen-mira4x').textContent = state.sensi.mira4x;
             document.getElementById('gen-dpi').textContent = state.lastDpi;
 
-            showToast(`Sensi + DPI geradas para "${p.nome}"!`, 'success');
+            showToast(p.fixed ? `Sensi do "${p.nome}" aplicada!` : `Sensi + DPI geradas para "${p.nome}"!`, 'success');
         }
 
         function copiarSensiGerada() {
             const nome = state.lastFamosoNome || 'Zangão Trick';
-            const dpi = state.lastDpi || 600;
+            const dpi = state.lastDpi || 850;
             const txt = `${nome} - Geral: ${state.sensi.geral} | Red Dot: ${state.sensi.reddot} | 2x: ${state.sensi.mira2x} | 4x: ${state.sensi.mira4x} | DPI: ${dpi}`;
             const ta = document.createElement('textarea');
             ta.value = txt;
@@ -787,3 +797,4 @@
     </script>
 </body>
 </html>
+```
