@@ -1,5 +1,5 @@
-const CACHE = 'zangao-trick-v2';
-const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
+const CACHE = 'zangao-trick-v3';
+const FILES = ['./', './index.html', './manifest.json', './zt-icon-192.png', './zt-icon-512.png', './zt-icon-maskable-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
