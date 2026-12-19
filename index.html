@@ -1,826 +1,424 @@
-
 <!DOCTYPE html>
-<html lang="pt-BR" class="dark">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#040914">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Zangão Trick">
-    <link rel="manifest" href="manifest.json">
-    <title>Zangão Trick</title>
-    <!-- Carregando Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Fonte Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <!-- Ícones Lucide -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        zt: {
-                            bg: '#040914',
-                            card: '#091322',
-                            card2: '#0B1628',
-                            border: '#132640',
-                            cyan: '#00C2FF',
-                            blue: '#0077FF',
-                            textMuted: '#6B82A3'
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        body {
-            background-color: #040914;
-            color: #f8fafc;
-            -webkit-tap-highlight-color: transparent;
-        }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#040914">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Zangão Trick">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Zangão Trick — Painel</title>
+<style>
+:root{
+  --bg:#040914; --card:#071120; --panel:#0a1322; --line:#132640;
+  --cy:#00c2ff; --bl:#0077ff; --tx:#f1f6ff; --mut:#6b82a3;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{
+  min-height:100dvh;color:var(--tx);font-family:Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;
+  background-color:var(--bg);
+  background-image:radial-gradient(ellipse 80% 30% at 50% 0%,rgba(0,194,255,.14),transparent 70%),radial-gradient(circle at 50% 90%,rgba(0,119,255,.10),transparent 55%);
+  background-attachment:fixed;
+  padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+.hide{display:none !important}
+.wrap{max-width:480px;margin:0 auto;padding:0 16px}
+.logo svg{display:block;margin:0 auto;filter:drop-shadow(0 0 18px rgba(255,170,0,.25))}
 
-        /* Slider customizado no estilo azul elétrico dos prints */
-        input[type="range"].zt-slider {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 100%;
-            height: 6px;
-            border-radius: 9999px;
-            background: #132640;
-            outline: none;
-            cursor: pointer;
-        }
+/* login */
+#login{min-height:100dvh;padding-top:44px;text-align:center}
+#login .logo svg{width:140px;height:auto}
+.brand{color:var(--cy);font-weight:700;font-size:30px;letter-spacing:.08em;margin:8px 0 0;text-shadow:0 0 18px rgba(0,194,255,.45)}
+.form{max-width:360px;margin:64px auto 0;text-align:left}
+.form label.l{display:block;font-size:13px;color:var(--mut);margin-bottom:6px}
+.field{width:100%;height:50px;border-radius:12px;border:1px solid var(--line);background:#0b1626;padding:0 16px;font-size:16px}
+.field:focus{border-color:var(--cy);outline:none}
+.btn2{width:100%;height:46px;margin-top:12px;border-radius:12px;border:1px solid var(--line);background:#0b1626;color:var(--cy);font-weight:700;font-size:14px}
+.btn2:active{border-color:var(--cy)}
+.chk{display:flex;align-items:center;gap:10px;margin:16px 0;color:var(--mut);font-size:14px;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--cy)}
+.btn{width:100%;height:50px;border:0;border-radius:12px;background:linear-gradient(90deg,var(--bl),var(--cy));color:#03101f;font-weight:700;font-size:16px;box-shadow:0 0 22px rgba(0,170,255,.45)}
+.btn:active{transform:scale(.985)}
+.err{color:#ff6b7a;font-size:13px;margin:10px 0 0;min-height:18px}
 
-        input[type="range"].zt-slider::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 18px;
-            height: 18px;
-            border-radius: 50%;
-            background: #040914;
-            border: 2.5px solid #e0f2fe;
-            box-shadow: 0 0 12px rgba(0, 194, 255, 0.9);
-            cursor: pointer;
-            transition: transform 0.15s ease;
-        }
+/* app */
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(7,17,32,.92);border-bottom:1px solid var(--line);padding:14px 16px;margin:12px 0 0}
+.top b{color:var(--cy);font-size:19px;font-weight:700}
+.tr{display:flex;align-items:center;gap:8px;min-width:0}
+.chip{font-size:12px;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:5px 11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
+.chip span{color:var(--cy);font-weight:700}
+.inst{font-size:12px;font-weight:700;border:1px solid rgba(0,194,255,.5);background:rgba(0,194,255,.14);color:#dff5ff;border-radius:999px;padding:5px 12px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0 22px;padding:8px;border:1px solid var(--line);border-radius:18px;background:var(--panel)}
+.tab{border:1px solid transparent;border-radius:14px;background:none;padding:12px 4px 11px;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:7px}
+.tab i{width:5px;height:5px;border-radius:50%;background:#3b4a60}
+.tab[aria-selected=true]{background:#0b2238;border-color:#16507a;color:#bfeeff;box-shadow:0 0 16px rgba(0,150,255,.18)}
+.tab[aria-selected=true] i{background:var(--cy);box-shadow:0 0 8px var(--cy)}
 
-        input[type="range"].zt-slider::-webkit-slider-thumb:hover {
-            transform: scale(1.12);
-        }
+/* aba 1 */
+.hero{text-align:center;padding-top:6px}
+.hero .logo svg{width:170px;height:auto}
+.hero h1{margin:4px 0 18px;color:var(--cy);font-size:34px;letter-spacing:.1em;font-weight:900;text-shadow:0 0 20px rgba(0,194,255,.4)}
+.master{width:100%;display:flex;align-items:center;gap:14px;padding:8px;border-radius:22px;border:2px solid #17527a;background:#08111f;box-shadow:0 0 30px rgba(0,194,255,.2),inset 0 0 18px rgba(0,194,255,.07)}
+.master:active{transform:scale(.99)}
+.mi{width:64px;height:64px;border-radius:16px;flex:none;display:grid;place-items:center;background:linear-gradient(135deg,#00d1ff,#0a8cff);box-shadow:0 0 18px rgba(0,190,255,.5);transition:background .2s}
+.master.on .mi{background:linear-gradient(135deg,#34f0a8,#10c27a);box-shadow:0 0 18px rgba(30,230,150,.5)}
+.mi svg{width:30px;height:30px;stroke:#03101f;fill:none;stroke-width:2.6;stroke-linecap:round}
+.ml{flex:1;text-align:center;letter-spacing:.38em;font-weight:900;font-size:17px;color:#9fb0c6;padding-right:64px}
+.master.on .ml{color:var(--cy);text-shadow:0 0 14px var(--cy)}
+.hint{margin:10px 0 0;font-size:13px;color:var(--mut)}
+.instcard{margin:22px 0 0;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;padding:14px 16px;border:1px solid rgba(0,194,255,.28);border-radius:18px;background:var(--card)}
+.instcard b{display:block;font-size:14px}
+.instcard small{color:var(--mut);font-size:12px}
+.instcard .btn{width:auto;height:40px;padding:0 18px;font-size:13px;flex:none;box-shadow:none}
 
-        input[type="range"].zt-slider::-moz-range-thumb {
-            width: 18px;
-            height: 18px;
-            border-radius: 50%;
-            background: #040914;
-            border: 2.5px solid #e0f2fe;
-            box-shadow: 0 0 12px rgba(0, 194, 255, 0.9);
-            cursor: pointer;
-        }
+/* cartões */
+.card{border:1px solid rgba(0,194,255,.28);border-radius:22px;background:linear-gradient(180deg,#0b1626,#08111f);padding:20px 20px;box-shadow:0 0 24px rgba(0,120,255,.08);margin-bottom:20px}
+.card h2{margin:0 0 6px;font-size:22px;letter-spacing:.02em}
+.card p{margin:0 0 16px;color:var(--mut);font-size:14px;line-height:1.45}
+.ey{display:block;font-size:11px;font-weight:700;letter-spacing:.2em;color:var(--cy);margin-bottom:6px}
+.row{display:flex;align-items:center;justify-content:space-between;margin-top:16px;font-weight:500}
+.val{min-width:58px;text-align:center;font-size:13px;font-weight:700;color:var(--cy);border:1px solid #16507a;background:#0a2238;border-radius:10px;padding:4px 0}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:9px;border-radius:999px;margin:12px 0 4px;background:linear-gradient(90deg,var(--bl),var(--cy)) 0/var(--p,50%) 100% no-repeat,#132640;outline-offset:6px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#0a1d33;border:3px solid var(--cy);box-shadow:0 0 12px rgba(0,170,255,.7)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#0a1d33;border:3px solid var(--cy)}
+.gen{margin-top:22px}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.mini .btn2{margin:0;height:42px}
+.sec{margin:4px 2px 12px;font-size:12px;letter-spacing:.2em;color:var(--mut);font-weight:700}
+.tg{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;border:1px solid rgba(0,194,255,.2);background:var(--card);border-radius:14px;padding:0 16px;min-height:56px;margin-bottom:10px;font-weight:600;font-size:14px;text-align:left}
+.pill{width:52px;height:28px;border-radius:999px;background:#19283d;position:relative;flex:none;transition:background .2s}
+.pill::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .2s}
+.tg[aria-pressed=true] .pill{background:linear-gradient(90deg,var(--bl),var(--cy))}
+.tg[aria-pressed=true] .pill::after{left:27px}
+.pre{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+.pre button{border:1px solid var(--line);border-radius:14px;background:#0b1626;padding:14px 12px;text-align:left}
+.pre b{display:block;font-size:15px}
+.pre small{color:var(--mut);font-size:12px}
+.pre button:active{border-color:var(--cy)}
 
-        /* Animação do toast */
-        @keyframes slideIn {
-            from { transform: translateY(16px); opacity: 0; }
-            to { transform: translateY(0); opacity: 1; }
-        }
-        .toast-anim {
-            animation: slideIn 0.25s ease-out forwards;
-        }
+/* premium */
+.head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:14px}
+.head h2{font-size:19px;margin:0}
+.badge{flex:none;font-family:ui-monospace,Menlo,monospace;font-size:12px;font-weight:700;color:var(--cy);border:1px solid rgba(0,194,255,.4);background:#0a192f;border-radius:999px;padding:6px 11px}
+.routes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.routes button{height:40px;border-radius:12px;border:1px solid var(--line);background:#040914;color:var(--mut);font-size:12px;font-weight:700}
+.routes button[aria-pressed=true]{border-color:var(--cy);background:rgba(0,194,255,.14);color:#dff5ff}
+.card .tg{background:#040914}
+.reset{width:100%;height:46px;border-radius:12px;border:1px solid rgba(244,63,94,.4);background:#040914;color:#fda4af;font-weight:700;font-size:13px;margin-top:12px}
+.stat{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.stat small{font-size:11px;letter-spacing:.2em;color:var(--mut);font-weight:700}
+.stat span{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--cy)}
 
-        /* Brilho do switch mestre */
-        .master-glow-off {
-            box-shadow: 0 0 28px rgba(0, 194, 255, 0.12), inset 0 0 14px rgba(0, 194, 255, 0.06);
-        }
-        .master-glow-on {
-            box-shadow: 0 0 36px rgba(0, 194, 255, 0.4), inset 0 0 20px rgba(0, 194, 255, 0.18);
-        }
-
-        /* Esconder scrollbar mantendo fluidez */
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
-    </style>
+/* avisos */
+#banner{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom));padding:0 16px;z-index:50;pointer-events:none;opacity:0;transform:translateY(24px);transition:.3s}
+#banner.show{opacity:1;transform:none}
+.bn{max-width:480px;margin:0 auto;position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid rgba(0,194,255,.4);border-radius:16px;background:rgba(7,19,36,.96);box-shadow:0 10px 30px rgba(0,0,0,.7)}
+.bn .z{width:40px;height:40px;border-radius:12px;border:1px solid rgba(0,194,255,.5);background:rgba(0,194,255,.12);display:grid;place-items:center;font-weight:900;color:var(--cy);font-size:17px;flex:none}
+.bn small{display:block;font-size:10px;letter-spacing:.18em;font-weight:700;color:var(--cy)}
+.bn p{margin:3px 0 0;font-size:15px;font-weight:600}
+.bn i{position:absolute;left:0;bottom:0;height:2px;width:0;background:linear-gradient(90deg,var(--cy),var(--bl))}
+#banner.show .bn i{animation:fill 3.2s linear forwards}
+@keyframes fill{to{width:100%}}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,30px);opacity:0;background:#0b2238;border:1px solid #16507a;color:var(--tx);padding:11px 18px;border-radius:12px;font-size:14px;pointer-events:none;transition:.25s;max-width:90vw;text-align:center;z-index:60}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
+</style>
 </head>
-<body class="min-h-screen flex flex-col items-center justify-start py-4 sm:py-8 px-3 font-sans antialiased selection:bg-zt-cyan selection:text-slate-950">
+<body>
 
-    <!-- Tela de Login / Sistema de Chave -->
-    <div id="key-screen" class="fixed inset-0 z-50 bg-[#040914] flex flex-col items-center justify-center px-4">
-        <div class="w-full max-w-[360px] bg-[#07101E] border border-zt-cyan/40 rounded-2xl p-6 shadow-[0_0_40px_rgba(0,194,255,0.18)] space-y-5 text-center">
-            <div class="flex flex-col items-center gap-1">
-                <div class="w-16 h-16 rounded-2xl bg-zt-cyan/10 border border-zt-cyan/50 flex items-center justify-center shadow-[0_0_20px_rgba(0,194,255,0.3)] mb-1">
-                    <i data-lucide="key-round" class="w-8 h-8 text-zt-cyan"></i>
-                </div>
-                <h1 class="text-xl font-black tracking-wider text-white">ZANGÃO <span class="text-zt-cyan">TRICK</span></h1>
-                <p class="text-xs text-zt-textMuted font-medium">Digite a chave de acesso para entrar no painel</p>
-            </div>
+<!-- LOGIN -->
+<main id="login" class="wrap">
+  <div class="logo"></div>
+  <p class="brand">zangaotrick</p>
+  <div class="form">
+    <label class="l" for="key">sua key</label>
+    <input id="key" class="field" type="text" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <button class="btn2" id="paste" type="button">colar e salvar key</button>
+    <label class="chk"><input id="rem" type="checkbox" checked> lembrar key neste celular</label>
+    <button class="btn" id="enter" type="button">entrar</button>
+    <p class="err" id="err" role="alert"></p>
+  </div>
+</main>
 
-            <form onsubmit="validarChave(event)" class="space-y-3 text-left">
-                <div>
-                    <label for="key-input" class="block text-[10px] font-bold tracking-widest text-zt-cyan uppercase mb-1.5 px-1">Chave de Acesso</label>
-                    <input id="key-input" type="text" placeholder="Digite sua chave..." autocomplete="off"
-                        class="w-full bg-[#0B1628] border border-zt-border focus:border-zt-cyan rounded-xl px-4 py-3 text-sm font-semibold text-white placeholder-slate-500 outline-none transition-colors">
-                </div>
-                <p id="key-error" class="hidden text-[11px] font-semibold text-rose-400 px-1 text-center">Chave incorreta! Tente novamente.</p>
-                <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-zt-cyan to-zt-blue text-slate-950 text-xs font-black tracking-widest uppercase shadow-[0_0_20px_rgba(0,194,255,0.4)] hover:brightness-110 active:scale-95 transition-all">
-                    ENTRAR NO PAINEL
-                </button>
-            </form>
-        </div>
+<!-- APP -->
+<div id="app" class="wrap hide">
+  <header class="top">
+    <b>zangaotrick</b>
+    <div class="tr">
+      <button class="inst" id="instTop" type="button">Instalar</button>
+      <div class="chip">device: <span id="dev"></span></div>
     </div>
+  </header>
 
-    <!-- Container principal mobile-first igual ao print -->
-    <div id="app-container" class="w-full max-w-[440px] flex flex-col hidden">
-        <!-- Cabeçalho -->
-        <header class="w-full bg-[#07101E] border border-zt-border rounded-2xl overflow-hidden shadow-xl">
-            <div class="px-4 py-3 flex items-center justify-between border-b border-zt-border/70">
-                <div class="flex items-center gap-2">
-                    <span class="text-sm font-black tracking-wide text-white">zangão<span class="text-zt-cyan">trick</span></span>
-                </div>
-                <div class="flex items-center gap-2">
-                    <button id="install-pwa-btn" onclick="instalarApp()" class="hidden items-center gap-1 px-2.5 py-1 rounded-full border border-zt-cyan/60 bg-zt-cyan/10 text-zt-cyan text-[10px] font-bold hover:bg-zt-cyan/20 transition-all">
-                        <i data-lucide="download" class="w-3 h-3"></i>
-                        <span>Instalar</span>
-                    </button>
-                    <div class="flex items-center gap-1.5 bg-[#0A1628] border border-zt-border px-2.5 py-1 rounded-full">
-                        <span class="text-[10px] text-zt-textMuted font-medium">device:</span>
-                        <span id="device-id" class="text-[10px] font-bold text-sky-200 tracking-wide">zangao_9...</span>
-                    </div>
-                    <button onclick="sairChave()" title="Bloquear painel" class="p-1.5 rounded-full bg-[#0A1628] border border-zt-border text-zt-textMuted hover:text-zt-cyan hover:border-zt-cyan/50 transition-colors">
-                        <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
-                    </button>
-                </div>
-            </div>
-            <!-- Navegação de Abas -->
-            <nav class="grid grid-cols-3 text-center">
-                <button onclick="switchTab('main')" id="tab-main" class="tab-btn py-3 text-[11px] font-bold tracking-wider uppercase border-b-2 transition-all border-zt-cyan text-zt-cyan bg-[#0A182B]/40">
-                    ZANGÃO TRICK
-                </button>
-                <button onclick="switchTab('pro')" id="tab-pro" class="tab-btn py-3 text-[11px] font-bold tracking-wider uppercase border-b-2 transition-all border-transparent text-zt-textMuted hover:text-sky-200">
-                    PRECISION 7️⃣
-                </button>
-                <button onclick="switchTab('famosos')" id="tab-famosos" class="tab-btn py-3 text-[11px] font-bold tracking-wider uppercase border-b-2 transition-all border-transparent text-zt-textMuted hover:text-sky-200">
-                    SENSI FAMOSOS
-                </button>
-            </nav>
-        </header>
+  <nav class="tabs" role="tablist" id="swipe">
+    <button class="tab" role="tab" data-t="p1" aria-selected="true"><i></i>ZANGÃO TRICK</button>
+    <button class="tab" role="tab" data-t="p2" aria-selected="false"><i></i>SENSI PRO</button>
+    <button class="tab" role="tab" data-t="p3" aria-selected="false"><i></i>PREMIUM</button>
+  </nav>
 
-        <!-- Corpo das Abas -->
-        <main class="pt-5 pb-10">
+  <!-- aba 1 -->
+  <section id="p1" class="hero">
+    <div class="logo"></div>
+    <h1>ZANGÃO TRICK</h1>
+    <button class="master" id="master" type="button" aria-pressed="false" aria-label="Botão principal">
+      <span class="mi"><svg viewBox="0 0 24 24"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg></span>
+      <span class="ml" id="ml">OFF</span>
+    </button>
+    <p class="hint">mestre desliga tudo</p>
+  </section>
 
-            <!-- ABA 1: ZANGÃO TRICK (Igual ao print 2) -->
-            <section id="view-main" class="flex flex-col items-center justify-center py-6 space-y-5">
-                <!-- Emblema estilizado tema Free Fire (Capacete Tático + Mira Neon) -->
-                <div class="relative flex flex-col items-center">
-                    <div class="w-32 h-32 rounded-full bg-zt-cyan/15 blur-2xl absolute -top-2"></div>
-                    <div class="relative z-10 w-28 h-28 rounded-full border-2 border-zt-cyan/60 bg-gradient-to-b from-[#0C1F38] to-[#060E1B] flex items-center justify-center overflow-hidden shadow-[0_0_24px_rgba(0,194,255,0.45)]">
-                        <svg class="w-24 h-24" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <!-- Mira de fundo -->
-                            <circle cx="60" cy="60" r="46" stroke="#00C2FF" stroke-opacity="0.25" stroke-width="2" stroke-dasharray="6 4"/>
-                            <path d="M60 8V22M60 98V112M8 60H22M98 60H112" stroke="#00C2FF" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round"/>
-                            <!-- Capacete Tático FF -->
-                            <path d="M26 62C26 38 40 22 60 22C80 22 94 38 94 62V72C94 78 88 84 82 84H38C32 84 26 78 26 72V62Z" fill="#0E223D" stroke="#00C2FF" stroke-width="2.5"/>
-                            <!-- Viseira Neon -->
-                            <path d="M32 54C32 48 44 45 60 45C76 45 88 48 88 54L84 68C83 71 78 73 60 73C42 73 37 71 36 68L32 54Z" fill="#040914" stroke="#00C2FF" stroke-width="2"/>
-                            <!-- Brilho da viseira -->
-                            <path d="M39 54L50 66M47 52L58 64" stroke="#00C2FF" stroke-opacity="0.7" stroke-width="2.5" stroke-linecap="round"/>
-                        </svg>
-                    </div>
-                    <div class="-mt-3 relative z-20 text-center leading-none">
-                        <div class="text-xl font-black italic tracking-tighter text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
-                            ZANGÃO
-                        </div>
-                        <div class="text-lg font-black italic tracking-tight text-zt-cyan drop-shadow-[0_0_10px_rgba(0,194,255,0.85)] -mt-1">
-                            TRICK
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Título -->
-                <h1 class="text-xl font-black tracking-widest text-zt-cyan drop-shadow-[0_0_12px_rgba(0,194,255,0.5)] mt-2">
-                    ZANGÃO TRICK
-                </h1>
-
-                <!-- Botão Mestre ON / OFF (Arrastar com o dedo ou mouse) -->
-                <div class="w-full max-w-[330px] flex flex-col items-center gap-2">
-                    <div id="master-toggle-btn" class="w-full h-16 rounded-2xl border border-zt-cyan/45 bg-[#071222] p-2 relative flex items-center transition-all duration-300 master-glow-off select-none touch-none overflow-hidden">
-                        <!-- Texto ON / OFF -->
-                        <span id="master-label" class="absolute inset-0 flex items-center justify-center text-sm font-bold tracking-[0.28em] text-slate-400 pointer-events-none transition-colors">
-                            OFF
-                        </span>
-                        <!-- Knob arrastável com ícone Power -->
-                        <div id="master-knob" class="w-12 h-12 rounded-xl bg-gradient-to-br from-zt-cyan to-zt-blue flex items-center justify-center shadow-[0_0_18px_rgba(0,194,255,0.65)] transition-transform duration-200 cursor-grab active:cursor-grabbing relative z-10">
-                            <i data-lucide="power" class="w-6 h-6 text-slate-950 stroke-[2.5] pointer-events-none"></i>
-                        </div>
-                    </div>
-                    <p id="master-sub" class="text-[11px] text-zt-textMuted font-medium">
-                        arraste para ativar • mestre desliga tudo
-                    </p>
-                </div>
-            </section>
-
-            <!-- ABA 2: PRECISION 7️⃣ -->
-            <section id="view-pro" class="hidden space-y-5">
-                <!-- Seção Ajustes Rápidos -->
-                <div class="space-y-2.5">
-                    <p class="text-[10px] font-bold tracking-widest text-zt-cyan uppercase px-1">
-                        PRECISION 7️⃣
-                    </p>
-
-                    <!-- calibrador de mira -->
-                    <div class="bg-zt-card border border-zt-border rounded-xl px-4 py-3.5 flex items-center justify-between">
-                        <span class="text-xs font-semibold text-slate-200">calibrador de mira</span>
-                        <button onclick="toggleQuick('calibradorMira')" id="toggle-calibradorMira" class="w-11 h-6 rounded-full bg-[#132640] p-0.5 transition-colors relative" aria-label="calibrador de mira">
-                            <span class="knob block w-5 h-5 rounded-full bg-white shadow transition-transform"></span>
-                        </button>
-                    </div>
-
-                    <!-- precision 50% -->
-                    <div class="bg-zt-card border border-zt-border rounded-xl px-4 py-3.5 flex items-center justify-between">
-                        <span class="text-xs font-semibold text-slate-200">precision 50%</span>
-                        <button onclick="toggleQuick('precision50')" id="toggle-precision50" class="w-11 h-6 rounded-full bg-[#132640] p-0.5 transition-colors relative" aria-label="precision 50%">
-                            <span class="knob block w-5 h-5 rounded-full bg-white shadow transition-transform"></span>
-                        </button>
-                    </div>
-
-                    <!-- tirar tremedeira -->
-                    <div class="bg-zt-card border border-zt-border rounded-xl px-4 py-3.5 flex items-center justify-between">
-                        <span class="text-xs font-semibold text-slate-200">tirar tremedeira</span>
-                        <button onclick="toggleQuick('tirarTremedeira')" id="toggle-tirarTremedeira" class="w-11 h-6 rounded-full bg-[#132640] p-0.5 transition-colors relative" aria-label="tirar tremedeira">
-                            <span class="knob block w-5 h-5 rounded-full bg-white shadow transition-transform"></span>
-                        </button>
-                    </div>
-
-                    <!-- hz booster -->
-                    <div class="bg-zt-card border border-zt-border rounded-xl px-4 py-3 flex items-center justify-between gap-2">
-                        <span class="text-xs font-semibold text-slate-200">hz booster</span>
-                        <div class="flex items-center gap-2">
-                            <select id="hz-select" class="bg-[#0B1628] border border-zt-border text-sky-200 text-xs font-semibold rounded-lg px-2.5 py-1.5 outline-none focus:border-zt-cyan">
-                                <option value="60 hz">60 hz</option>
-                                <option value="90 hz" selected>90 hz</option>
-                                <option value="240 hz">240 hz</option>
-                            </select>
-                            <button onclick="aplicarHz()" class="px-3 py-1.5 rounded-lg border border-zt-cyan/60 bg-zt-cyan/10 text-zt-cyan text-xs font-bold hover:bg-zt-cyan/20 active:scale-95 transition-all">
-                                aplicar
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Status do comando base -->
-                    <div id="base-cmd-status" class="bg-[#071222] border border-zt-border/80 rounded-xl px-4 py-2.5 flex items-center justify-between">
-                        <span class="text-[10px] font-bold tracking-wider text-zt-textMuted uppercase">comando base</span>
-                        <span id="base-cmd-text" class="text-[10px] font-mono text-sky-300">aguardando ativação</span>
-                    </div>
-
-                    <!-- Abrir Free Fire Normal / Max -->
-                    <div class="pt-2 space-y-2">
-                        <p class="text-[10px] font-bold tracking-widest text-zt-textMuted uppercase px-1">
-                            INICIAR JOGO
-                        </p>
-                        <div class="grid grid-cols-2 gap-2.5">
-                            <button onclick="abrirJogo('normal')" class="bg-zt-card border border-zt-cyan/50 hover:border-zt-cyan hover:bg-zt-cyan/10 active:scale-95 transition-all rounded-xl px-3 py-3 flex flex-col items-center justify-center gap-1">
-                                <i data-lucide="play" class="w-4 h-4 text-zt-cyan"></i>
-                                <span class="text-xs font-bold text-white">Free Fire Normal</span>
-                            </button>
-                            <button onclick="abrirJogo('max')" class="bg-zt-card border border-zt-cyan/50 hover:border-zt-cyan hover:bg-zt-cyan/10 active:scale-95 transition-all rounded-xl px-3 py-3 flex flex-col items-center justify-center gap-1">
-                                <i data-lucide="zap" class="w-4 h-4 text-zt-cyan"></i>
-                                <span class="text-xs font-bold text-white">Free Fire Max</span>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- ABA 3: SENSI FAMOSOS -->
-            <section id="view-famosos" class="hidden space-y-3">
-                <div class="px-1 mb-2">
-                    <p class="text-[10px] font-bold tracking-widest text-zt-cyan uppercase">PRESETS PRONTOS</p>
-                    <h2 class="text-base font-extrabold text-white">SENSI FAMOSOS</h2>
-                </div>
-                <div id="famosos-list" class="space-y-2.5"></div>
-                <div id="famosos-result" class="hidden bg-zt-card border border-zt-cyan/50 rounded-2xl p-4 space-y-3 shadow-[0_0_24px_rgba(0,194,255,0.12)]">
-                    <div class="flex items-center justify-between gap-2">
-                        <div>
-                            <p class="text-[10px] font-bold tracking-widest text-zt-cyan uppercase">SENSI GERADA</p>
-                            <h3 id="famosos-result-nome" class="text-sm font-extrabold text-white"></h3>
-                        </div>
-                        <div class="flex items-center gap-1.5">
-                            <button onclick="gerarSensiAleatoriaFamoso()" class="px-3 py-1.5 rounded-lg border border-zt-border bg-[#0B1628] text-sky-200 text-[11px] font-bold hover:border-zt-cyan/60 active:scale-95 transition-all">
-                                aleatória
-                            </button>
-                            <button onclick="copiarSensiGerada()" class="px-3 py-1.5 rounded-lg border border-zt-cyan/60 bg-zt-cyan/10 text-zt-cyan text-[11px] font-bold hover:bg-zt-cyan/20 active:scale-95 transition-all">
-                                copiar
-                            </button>
-                        </div>
-                    </div>
-                    <div class="grid grid-cols-5 gap-1.5 text-center">
-                        <div class="bg-[#071222] border border-zt-border rounded-xl py-2 px-1">
-                            <p class="text-[9px] text-zt-textMuted uppercase">Geral</p>
-                            <p id="gen-geral" class="text-xs font-extrabold text-white">0</p>
-                        </div>
-                        <div class="bg-[#071222] border border-zt-border rounded-xl py-2 px-1">
-                            <p class="text-[9px] text-zt-textMuted uppercase">Red Dot</p>
-                            <p id="gen-reddot" class="text-xs font-extrabold text-white">0</p>
-                        </div>
-                        <div class="bg-[#071222] border border-zt-border rounded-xl py-2 px-1">
-                            <p class="text-[9px] text-zt-textMuted uppercase">2x</p>
-                            <p id="gen-mira2x" class="text-xs font-extrabold text-white">0</p>
-                        </div>
-                        <div class="bg-[#071222] border border-zt-border rounded-xl py-2 px-1">
-                            <p class="text-[9px] text-zt-textMuted uppercase">4x</p>
-                            <p id="gen-mira4x" class="text-xs font-extrabold text-white">0</p>
-                        </div>
-                        <div class="bg-[#071222] border border-zt-border rounded-xl py-2 px-1">
-                            <p class="text-[9px] text-zt-textMuted uppercase">DPI</p>
-                            <p id="gen-dpi" class="text-xs font-extrabold text-zt-cyan">0</p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-        </main>
+  <!-- aba 2 -->
+  <section id="p2" class="hide">
+    <div class="card">
+      <span class="ey">CONFIGURAÇÃO PERSONALIZADA</span>
+      <h2>GERADOR DE SENSI</h2>
+      <p>Gere uma combinação aleatória e ela ficará salva neste celular até gerar outra.</p>
+      <div id="sliders"></div>
+      <button class="btn gen" id="gen" type="button">✦ GERAR SENSI</button>
+      <div class="mini">
+        <button class="btn2" id="copy" type="button">copiar sensi</button>
+        <button class="btn2" id="zero" type="button">zerar</button>
+      </div>
     </div>
+    <div class="sec">AJUSTES RÁPIDOS</div>
+    <div id="quick"></div>
+  </section>
 
-    <!-- Container de Toast -->
-    <div id="toast-container" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 w-[90%] max-w-[380px] pointer-events-none"></div>
+  <!-- aba 3 -->
+  <section id="p3" class="hide">
+    <div class="card">
+      <div class="head">
+        <div><span class="ey">REDE &amp; LATÊNCIA</span><h2>MELHORAR PING DO JOGO</h2></div>
+        <button class="badge" id="badge" type="button" aria-label="Medir ping">-- ms</button>
+      </div>
+      <div class="routes" id="routes">
+        <button type="button" data-r="BR" aria-pressed="true">Brasil (BR)</button>
+        <button type="button" data-r="SA" aria-pressed="false">Sul (SA)</button>
+        <button type="button" data-r="AUTO" aria-pressed="false">Auto DNS</button>
+      </div>
+      <div id="pings"></div>
+      <button class="btn" id="applyPing" type="button" style="margin-top:6px">APLICAR OTIMIZAÇÃO DE PING</button>
+    </div>
+    <div class="card">
+      <div class="stat"><small>STATUS &amp; CONTROLE</small><span id="status">aguardando ativação</span></div>
+      <button class="reset" id="resetAll" type="button">RESETAR TUDO</button>
+    </div>
+  </section>
+</div>
 
-    <script>
-        lucide.createIcons();
+<div id="banner" aria-live="polite"><div class="bn"><div class="z">Z</div><div><small>ZANGÃO / SYSTEM</small><p>sessão aberta neste celular</p></div><i></i></div></div>
+<div id="toast" role="status"></div>
 
-        const STORAGE_KEY = 'zangao_trick_state_v1';
-        const KEY_STORAGE = 'zangao_trick_unlocked_v1';
-        const PAINEL_KEY = 'zangãotop7';
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+const KEYS = ['zangaotop7', 'zangaotrick'];
+const norm = s => s.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const S = {
+  get(k, d){ try{ const v = localStorage.getItem('zt_' + k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem('zt_' + k, JSON.stringify(v)); }catch(e){} },
+  del(k){ try{ localStorage.removeItem('zt_' + k); }catch(e){} },
+  clear(){ try{ Object.keys(localStorage).filter(k => k.startsWith('zt_')).forEach(k => localStorage.removeItem(k)); }catch(e){} }
+};
+let tt;
+function toast(m){ const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 2400); }
 
-        function checkKeyAccess() {
-            const unlocked = localStorage.getItem(KEY_STORAGE) === 'true';
-            const screen = document.getElementById('key-screen');
-            const app = document.getElementById('app-container');
-            if (unlocked) {
-                screen.classList.add('hidden');
-                app.classList.remove('hidden');
-                setTimeout(renderMaster, 50);
-            } else {
-                screen.classList.remove('hidden');
-                app.classList.add('hidden');
-            }
-        }
+/* logo */
+const LOGO = `<svg viewBox="0 0 240 330" role="img" aria-label="Zangão Trick">
+ <defs>
+  <linearGradient id="zgrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd84a"/><stop offset="1" stop-color="#ff9f0a"/></linearGradient>
+ </defs>
+ <g fill="rgba(190,235,255,.35)" stroke="#d6f1ff" stroke-width="3">
+  <ellipse cx="58" cy="92" rx="44" ry="20" transform="rotate(-35 58 92)"/>
+  <ellipse cx="182" cy="92" rx="44" ry="20" transform="rotate(35 182 92)"/>
+ </g>
+ <path d="M44 232 Q50 168 120 164 Q190 168 196 232 Z" fill="#0b0b12" stroke="#ffb800" stroke-width="5" stroke-linejoin="round"/>
+ <path d="M70 196 Q120 178 170 196" fill="none" stroke="#ffb800" stroke-width="7" stroke-linecap="round"/>
+ <path d="M60 218 Q120 198 180 218" fill="none" stroke="#ffb800" stroke-width="7" stroke-linecap="round"/>
+ <g fill="none" stroke="#ffb800" stroke-width="5" stroke-linecap="round">
+  <path d="M96 48 Q84 22 66 16"/><path d="M144 48 Q156 22 174 16"/>
+ </g>
+ <circle cx="64" cy="15" r="8" fill="#ffb800" stroke="#0b0b12" stroke-width="4"/>
+ <circle cx="176" cy="15" r="8" fill="#ffb800" stroke="#0b0b12" stroke-width="4"/>
+ <circle cx="120" cy="104" r="64" fill="url(#zgrad)" stroke="#0b0b12" stroke-width="7"/>
+ <path d="M168 62 A64 64 0 0 1 150 156 A56 56 0 0 0 168 62Z" fill="#d97f00" opacity=".55"/>
+ <path d="M76 66 Q120 50 164 66" fill="none" stroke="#0b0b12" stroke-width="6" stroke-linecap="round"/>
+ <ellipse cx="96" cy="108" rx="13" ry="20" fill="#0b0b12" transform="rotate(8 96 108)"/>
+ <ellipse cx="144" cy="108" rx="13" ry="20" fill="#0b0b12" transform="rotate(-8 144 108)"/>
+ <circle cx="100" cy="99" r="5" fill="#fff"/><circle cx="148" cy="99" r="5" fill="#fff"/>
+ <path d="M104 142 Q120 152 136 142" fill="none" stroke="#0b0b12" stroke-width="5" stroke-linecap="round"/>
+ <text x="120" y="284" text-anchor="middle" font-family="Roboto,Arial,sans-serif" font-weight="900" font-style="italic" font-size="44" fill="#fff" stroke="#0b0b12" stroke-width="9" paint-order="stroke" stroke-linejoin="round">ZANGÃO</text>
+ <text x="124" y="320" text-anchor="middle" font-family="Roboto,Arial,sans-serif" font-weight="900" font-style="italic" font-size="44" fill="#ffb800" stroke="#0b0b12" stroke-width="9" paint-order="stroke" stroke-linejoin="round">TRICK</text>
+</svg>`;
+$$('.logo').forEach((e, i) => e.innerHTML = LOGO.replace(/zgrad/g, 'zgrad' + i));
 
-        function validarChave(e) {
-            e.preventDefault();
-            const input = document.getElementById('key-input');
-            const err = document.getElementById('key-error');
-            const valor = (input.value || '').trim().toLowerCase();
+/* instalar como app */
+const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+let deferred = null;
+function syncInstallUI(){
+  const hideIt = standalone();
+  $('#instTop').classList.toggle('hide', hideIt);
+}
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; });
+addEventListener('appinstalled', () => { deferred = null; syncInstallUI(); toast('App instalado'); });
+async function install(){
+  if(deferred){
+    deferred.prompt();
+    try{ await deferred.userChoice; }catch(e){}
+    deferred = null;
+    return;
+  }
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  toast(ios ? 'No Safari: Compartilhar > Adicionar à Tela de Início' : 'No navegador: menu (⋮) > Instalar app');
+}
+$('#instTop').onclick = install;
+syncInstallUI();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){
+  addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
 
-            if (valor === PAINEL_KEY.toLowerCase()) {
-                localStorage.setItem(KEY_STORAGE, 'true');
-                err.classList.add('hidden');
-                input.value = '';
-                checkKeyAccess();
-                showToast('Chave válida! Bem-vindo ao Zangão Trick', 'success');
-            } else {
-                err.classList.remove('hidden');
-                input.classList.add('border-rose-500');
-                setTimeout(() => input.classList.remove('border-rose-500'), 1200);
-                showToast('Chave incorreta!', 'info');
-            }
-        }
+/* login */
+let bannerT;
+function enterApp(){
+  $('#login').classList.add('hide'); $('#app').classList.remove('hide');
+  let id = S.get('dev', null);
+  if(!id){ id = 'zangaotrick_' + Math.random().toString(36).slice(2, 8); S.set('dev', id); }
+  $('#dev').textContent = id;
+  const b = $('#banner'); b.classList.remove('show'); void b.offsetWidth; b.classList.add('show');
+  clearTimeout(bannerT); bannerT = setTimeout(() => b.classList.remove('show'), 3300);
+}
+function tryLogin(){
+  const v = $('#key').value;
+  if(KEYS.includes(norm(v))){
+    $('#err').textContent = '';
+    if($('#rem').checked) S.set('key', v.trim()); else S.del('key');
+    enterApp();
+  } else { $('#err').textContent = 'Key incorreta. Confira e tente de novo.'; }
+}
+$('#enter').onclick = tryLogin;
+$('#key').addEventListener('keydown', e => { if(e.key === 'Enter') tryLogin(); });
+$('#paste').onclick = async () => {
+  try{
+    const t = (await navigator.clipboard.readText()).trim();
+    if(t){ $('#key').value = t; if($('#rem').checked) S.set('key', t); toast('Key colada e salva'); }
+  }catch(e){ toast('Não consegui colar. Cole direto no campo.'); }
+};
+const savedKey = S.get('key', '');
+if(savedKey){ $('#key').value = savedKey; if(KEYS.includes(norm(savedKey))) enterApp(); }
 
-        function sairChave() {
-            localStorage.removeItem(KEY_STORAGE);
-            checkKeyAccess();
-            showToast('Painel bloqueado', 'info');
-        }
+/* abas */
+const TABS = ['p1', 'p2', 'p3'];
+function goTab(id){
+  $$('.tab').forEach(x => x.setAttribute('aria-selected', x.dataset.t === id));
+  TABS.forEach(t => $('#' + t).classList.toggle('hide', t !== id));
+}
+$$('.tab').forEach(b => b.onclick = () => goTab(b.dataset.t));
+(function swipe(){
+  let x0 = 0;
+  const area = $('#app');
+  area.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive:true });
+  area.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - x0;
+    if(Math.abs(dx) < 70 || e.target.closest('input[type=range]')) return;
+    const cur = TABS.findIndex(t => !$('#' + t).classList.contains('hide'));
+    goTab(TABS[dx < 0 ? Math.min(2, cur + 1) : Math.max(0, cur - 1)]);
+  }, { passive:true });
+})();
 
-        const defaultState = {
-            master: false,
-            deviceId: 'zangao_' + Math.floor(100000 + Math.random() * 900000),
-            hz: '90 hz',
-            sensi: { geral: 200, reddot: 0, mira2x: 140, mira4x: 100 },
-            quick: { calibradorMira: false, precision50: false, tirarTremedeira: false },
-            lastDpi: 850,
-            lastFamosoNome: ''
-        };
+/* botão mestre e botões de liga e desligar */
+const QN = ['sensi leve','limpar ram','tirar input lag','limpeza de cache','otimização de FPS','otimização de desempenho'];
+const PN = ['DNS baixa latência (1.1.1.1 / 8.8.8.8)','TCP No-Delay (reduz engasgos)','Estabilizar pacotes (anti-loss)','Priorizar tráfego do jogo','Limpar rotas travadas'];
+const qs = QN.map(() => false), ps = PN.map(() => false);
+let master = false;
 
-        let state = (() => {
-            try {
-                const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-                if (saved) {
-                    return {
-                        ...defaultState,
-                        ...saved,
-                        sensi: { ...defaultState.sensi, ...(saved.sensi || {}) },
-                        quick: { ...defaultState.quick, ...(saved.quick || {}) }
-                    };
-                }
-            } catch (e) {}
-            return JSON.parse(JSON.stringify(defaultState));
-        })();
+function paintList(sel, names, st){
+  const c = $(sel); c.innerHTML = '';
+  names.forEach((n, i) => {
+    const b = document.createElement('button');
+    b.className = 'tg'; b.type = 'button'; b.setAttribute('aria-pressed', st[i]);
+    b.innerHTML = `<span>${n}</span><span class="pill"></span>`;
+    b.onclick = () => { st[i] = !st[i]; paintAll(); toast(n.replace(/ \(.*\)/, '') + (st[i] ? ' ativado' : ' desativado')); };
+    c.appendChild(b);
+  });
+}
+function paintAll(){
+  paintList('#quick', QN, qs);
+  paintList('#pings', PN, ps);
+  const n = qs.filter(Boolean).length + ps.filter(Boolean).length;
+  $('#status').textContent = n ? `ativos (${n}/${QN.length + PN.length})` : 'aguardando ativação';
+}
+function setMaster(v){
+  master = v;
+  $('#master').classList.toggle('on', v);
+  $('#master').setAttribute('aria-pressed', v);
+  $('#ml').textContent = v ? 'ON' : 'OFF';
+  if(!v){ qs.fill(false); ps.fill(false); paintAll(); }
+  toast(v ? 'Zangão Trick ativado' : 'Tudo desligado');
+}
+$('#master').onclick = () => setMaster(!master);
 
-        const famososPresets = [
-            { nome: 'Zangão 7️⃣', desc: 'DPI 850 • Geral 200, 2x 140 e 4x 100', geral: 200, reddot: 0, mira2x: 140, mira4x: 100, dpi: 850, fixed: true },
-            { nome: 'Vini top', desc: 'DPI 500 • 2x alta e 4x firme', geral: 120, reddot: 0, mira2x: 199, mira4x: 130, dpi: 500, fixed: true },
-            { nome: '7', desc: 'DPI 420 • Geral 200, Red Dot 0, 2x 200 e 4x 0', geral: 200, reddot: 0, mira2x: 200, mira4x: 0, dpi: 420, fixed: true }
-        ];
+/* sensi */
+const FIELDS = [['g','Geral'],['r','Red Dot'],['a','Mira 2x'],['b','Mira 4x']];
+const DEF = { g:192, r:135, a:129, b:116 };
+let sensi = Object.assign({}, DEF, S.get('sensi', {}));
+FIELDS.forEach(([k, name]) => {
+  $('#sliders').insertAdjacentHTML('beforeend', `<div class="row"><span>${name}</span><span class="val" id="v${k}">0</span></div><input type="range" id="s${k}" min="0" max="200" aria-label="${name}">`);
+  $('#s' + k).addEventListener('input', e => { sensi[k] = +e.target.value; paintSensi(); S.set('sensi', sensi); });
+});
+function paintSensi(){
+  FIELDS.forEach(([k]) => {
+    const el = $('#s' + k); el.value = sensi[k]; el.style.setProperty('--p', (sensi[k] / 2) + '%'); $('#v' + k).textContent = sensi[k];
+  });
+}
+const rnd = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
+$('#gen').onclick = () => {
+  sensi = { g: rnd(165, 200), r: rnd(110, 195), a: rnd(105, 190), b: rnd(95, 185) };
+  paintSensi(); S.set('sensi', sensi); toast('Combinação salva neste celular!');
+};
+$('#copy').onclick = async () => {
+  const t = `Geral ${sensi.g} | Red Dot ${sensi.r} | Mira 2x ${sensi.a} | Mira 4x ${sensi.b}`;
+  try{ await navigator.clipboard.writeText(t); toast('Sensi copiada'); }catch(e){ toast(t); }
+};
+$('#zero').onclick = () => { sensi = { g:0, r:0, a:0, b:0 }; paintSensi(); S.set('sensi', sensi); toast('Sensi zerada'); };
 
-        // Chave mestre ON / OFF (suporta arrastar com dedo/mouse)
-        function getMasterMaxTravel() {
-            const btn = document.getElementById('master-toggle-btn');
-            const knob = document.getElementById('master-knob');
-            if (!btn || !knob) return 0;
-            return Math.max(0, btn.clientWidth - knob.clientWidth - 16);
-        }
+/* premium */
+let route = 'BR';
+$$('#routes button').forEach(b => b.onclick = () => {
+  route = b.dataset.r;
+  $$('#routes button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  toast('Rota ' + route + ' selecionada');
+});
+$('#applyPing').onclick = () => {
+  const n = ps.filter(Boolean).length;
+  toast(n ? `Otimização aplicada (${route} • ${n} ativos)` : `Rota ${route} aplicada`);
+};
+let measuring = false;
+$('#badge').onclick = async () => {
+  if(measuring) return;
+  measuring = true; $('#badge').textContent = 'medindo...';
+  const t = [];
+  for(let i = 0; i < 6; i++){
+    const s0 = performance.now();
+    try{
+      await fetch('https://www.cloudflare.com/cdn-cgi/trace?t=' + Date.now() + i, { mode:'no-cors', cache:'no-store' });
+      if(i > 0) t.push(performance.now() - s0);
+    }catch(e){}
+  }
+  measuring = false;
+  $('#badge').textContent = t.length ? Math.round(t.reduce((a, b) => a + b, 0) / t.length) + ' ms' : 'sem rede';
+};
+$('#resetAll').onclick = () => { S.clear(); location.reload(); };
 
-        function renderMaster() {
-            const btn = document.getElementById('master-toggle-btn');
-            const knob = document.getElementById('master-knob');
-            const label = document.getElementById('master-label');
-            const sub = document.getElementById('master-sub');
-            const travel = getMasterMaxTravel();
-
-            knob.style.transition = 'transform 0.25s ease';
-
-            if (state.master) {
-                btn.classList.remove('master-glow-off', 'border-zt-cyan/45');
-                btn.classList.add('master-glow-on', 'border-zt-cyan');
-                knob.style.transform = `translateX(${travel}px)`;
-                label.textContent = 'ON';
-                label.classList.remove('text-slate-400');
-                label.classList.add('text-zt-cyan');
-                sub.textContent = 'zangão trick ativado • arraste p/ desligar';
-            } else {
-                btn.classList.remove('master-glow-on', 'border-zt-cyan');
-                btn.classList.add('master-glow-off', 'border-zt-cyan/45');
-                knob.style.transform = 'translateX(0px)';
-                label.textContent = 'OFF';
-                label.classList.remove('text-zt-cyan');
-                label.classList.add('text-slate-400');
-                sub.textContent = 'arraste para ativar • mestre desliga tudo';
-            }
-        }
-
-        function setMasterState(newVal) {
-            if (state.master === newVal) {
-                renderMaster();
-                return;
-            }
-            state.master = newVal;
-            if (!state.master) {
-                state.quick.calibradorMira = false;
-                state.quick.precision50 = false;
-                state.quick.tirarTremedeira = false;
-                renderQuickToggles();
-            }
-            renderMaster();
-            saveState();
-            showToast(state.master ? 'Zangão Trick ON!' : 'Zangão Trick OFF (tudo desligado)', state.master ? 'success' : 'info');
-        }
-
-        function setupMasterSwipe() {
-            const btn = document.getElementById('master-toggle-btn');
-            const knob = document.getElementById('master-knob');
-            let dragging = false;
-            let startX = 0;
-            let startOffset = 0;
-            let currentOffset = 0;
-
-            const getClientX = (e) => (e.touches && e.touches.length ? e.touches[0].clientX : e.clientX);
-
-            const onStart = (e) => {
-                dragging = true;
-                startX = getClientX(e);
-                const maxTravel = getMasterMaxTravel();
-                startOffset = state.master ? maxTravel : 0;
-                currentOffset = startOffset;
-                knob.style.transition = 'none';
-            };
-
-            const onMove = (e) => {
-                if (!dragging) return;
-                const maxTravel = getMasterMaxTravel();
-                const delta = getClientX(e) - startX;
-                currentOffset = Math.max(0, Math.min(maxTravel, startOffset + delta));
-                knob.style.transform = `translateX(${currentOffset}px)`;
-            };
-
-            const onEnd = () => {
-                if (!dragging) return;
-                dragging = false;
-                const maxTravel = getMasterMaxTravel();
-                const shouldTurnOn = currentOffset > maxTravel / 2;
-                setMasterState(shouldTurnOn);
-            };
-
-            knob.addEventListener('mousedown', onStart);
-            window.addEventListener('mousemove', onMove);
-            window.addEventListener('mouseup', onEnd);
-
-            knob.addEventListener('touchstart', onStart, { passive: true });
-            window.addEventListener('touchmove', onMove, { passive: true });
-            window.addEventListener('touchend', onEnd);
-            window.addEventListener('touchcancel', onEnd);
-
-            // Evita clique simples fora do drag
-            btn.addEventListener('dragstart', (e) => e.preventDefault());
-        }
-
-        function saveState() {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-            } catch (e) {}
-        }
-
-        // Trocar de aba
-        function switchTab(tab) {
-            const views = { main: 'view-main', pro: 'view-pro', famosos: 'view-famosos' };
-            const tabs = { main: 'tab-main', pro: 'tab-pro', famosos: 'tab-famosos' };
-
-            Object.keys(views).forEach(k => {
-                document.getElementById(views[k]).classList.toggle('hidden', k !== tab);
-                const btn = document.getElementById(tabs[k]);
-                if (k === tab) {
-                    btn.classList.add('border-zt-cyan', 'text-zt-cyan', 'bg-[#0A182B]/40');
-                    btn.classList.remove('border-transparent', 'text-zt-textMuted');
-                } else {
-                    btn.classList.remove('border-zt-cyan', 'text-zt-cyan', 'bg-[#0A182B]/40');
-                    btn.classList.add('border-transparent', 'text-zt-textMuted');
-                }
-            });
-        }
-
-        // Atualizar preenchimento visual do slider
-        function paintSlider(el) {
-            const pct = (el.value / el.max) * 100;
-            el.style.background = `linear-gradient(to right, #00A8FF 0%, #00C2FF ${pct}%, #132640 ${pct}%)`;
-        }
-
-        function updateSlider(key, val) {
-            const num = Number(val);
-            state.sensi[key] = num;
-            document.getElementById(`val-${key}`).textContent = num;
-            paintSlider(document.getElementById(`slider-${key}`));
-            saveState();
-        }
-
-        function syncAllSliders() {
-            Object.keys(state.sensi).forEach(key => {
-                const slider = document.getElementById(`slider-${key}`);
-                if (!slider) return;
-                slider.value = state.sensi[key];
-                document.getElementById(`val-${key}`).textContent = state.sensi[key];
-                paintSlider(slider);
-            });
-        }
-
-        function gerarSensi() {
-            const rand = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
-            state.sensi.geral = rand(170, 200);
-            state.sensi.reddot = rand(120, 185);
-            state.sensi.mira2x = rand(110, 175);
-            state.sensi.mira4x = rand(100, 165);
-            syncAllSliders();
-            saveState();
-            showToast('Nova sensi gerada e salva!', 'success');
-        }
-
-        // Toggles dos Ajustes Rápidos
-        function renderQuickToggles() {
-            Object.keys(state.quick).forEach(key => {
-                const btn = document.getElementById(`toggle-${key}`);
-                if (!btn) return;
-                const knob = btn.querySelector('.knob');
-                if (state.quick[key]) {
-                    btn.classList.remove('bg-[#132640]');
-                    btn.classList.add('bg-zt-cyan');
-                    knob.classList.add('translate-x-5');
-                } else {
-                    btn.classList.remove('bg-zt-cyan');
-                    btn.classList.add('bg-[#132640]');
-                    knob.classList.remove('translate-x-5');
-                }
-            });
-        }
-
-        function toggleQuick(key) {
-            state.quick[key] = !state.quick[key];
-            if (state.quick[key] && !state.master) {
-                state.master = true;
-                renderMaster();
-            }
-            renderQuickToggles();
-            updateBaseCmdStatus();
-            saveState();
-            const labels = {
-                calibradorMira: 'calibrador de mira',
-                precision50: 'precision 50%',
-                tirarTremedeira: 'tirar tremedeira'
-            };
-            showToast(`${labels[key]}: ${state.quick[key] ? 'ATIVADO' : 'DESATIVADO'}`, state.quick[key] ? 'success' : 'info');
-        }
-
-        function updateBaseCmdStatus() {
-            const el = document.getElementById('base-cmd-text');
-            if (!el) return;
-            const ativos = Object.keys(state.quick).filter(k => state.quick[k]);
-            if (ativos.length === 0) {
-                el.textContent = 'aguardando ativação';
-                el.classList.remove('text-zt-cyan');
-                el.classList.add('text-sky-300');
-            } else {
-                el.textContent = `base_ok (${ativos.length}/3) • ${state.hz}`;
-                el.classList.remove('text-sky-300');
-                el.classList.add('text-zt-cyan');
-            }
-        }
-
-        function abrirJogo(tipo) {
-            const pkg = tipo === 'max' ? 'com.dts.freefiremax' : 'com.dts.freefireth';
-            const nome = tipo === 'max' ? 'Free Fire Max' : 'Free Fire Normal';
-            showToast(`Abrindo ${nome}...`, 'success');
-
-            // Formato correto de Intent para o Android abrir o app sem gerar tela de erro
-            const intentUrl = `intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=${pkg};S.browser_fallback_url=${encodeURIComponent(`https://play.google.com/store/apps/details?id=${pkg}`)};end`;
-
-            const link = document.createElement('a');
-            link.href = intentUrl;
-            link.rel = 'noopener noreferrer';
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-        }
-
-        function aplicarHz() {
-            const hz = document.getElementById('hz-select').value;
-            state.hz = hz;
-            updateBaseCmdStatus();
-            saveState();
-            showToast(`HZ Booster aplicado em ${hz}!`, 'success');
-        }
-
-        // Renderizar lista de famosos (sem números de sensi)
-        function renderFamosos() {
-            const container = document.getElementById('famosos-list');
-            container.innerHTML = famososPresets.map((p, idx) => `
-                <div class="bg-zt-card border border-zt-border rounded-2xl p-4 flex items-center justify-between gap-3">
-                    <div>
-                        <h3 class="text-sm font-bold text-white">${p.nome}</h3>
-                    </div>
-                    <button onclick="applyFamoso(${idx})" class="shrink-0 px-3.5 py-2 rounded-xl border border-zt-cyan/60 bg-zt-cyan/10 text-zt-cyan text-xs font-bold hover:bg-zt-cyan/20 active:scale-95 transition-all">
-                        usar
-                    </button>
-                </div>
-            `).join('');
-        }
-
-        function applyFamoso(idx) {
-            const p = famososPresets[idx];
-            const rand = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
-            if (p.fixed) {
-                state.sensi = {
-                    geral: p.geral,
-                    reddot: p.reddot,
-                    mira2x: p.mira2x,
-                    mira4x: p.mira4x
-                };
-                state.lastDpi = p.dpi;
-            } else {
-                state.sensi = {
-                    geral: rand(165, 200),
-                    reddot: rand(0, 190),
-                    mira2x: rand(120, 200),
-                    mira4x: rand(0, 180)
-                };
-                state.lastDpi = rand(411, 960);
-            }
-            state.lastFamosoNome = p.nome;
-            syncAllSliders();
-            saveState();
-
-            document.getElementById('famosos-result').classList.remove('hidden');
-            document.getElementById('famosos-result-nome').textContent = p.nome;
-            document.getElementById('gen-geral').textContent = state.sensi.geral;
-            document.getElementById('gen-reddot').textContent = state.sensi.reddot;
-            document.getElementById('gen-mira2x').textContent = state.sensi.mira2x;
-            document.getElementById('gen-mira4x').textContent = state.sensi.mira4x;
-            document.getElementById('gen-dpi').textContent = state.lastDpi;
-
-            showToast(p.fixed ? `Sensi do "${p.nome}" aplicada!` : `Sensi + DPI geradas para "${p.nome}"!`, 'success');
-        }
-
-        function gerarSensiAleatoriaFamoso() {
-            const rand = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
-            state.sensi = {
-                geral: rand(165, 200),
-                reddot: rand(0, 190),
-                mira2x: rand(120, 200),
-                mira4x: rand(0, 180)
-            };
-            state.lastDpi = rand(411, 960);
-            syncAllSliders();
-            saveState();
-
-            document.getElementById('famosos-result').classList.remove('hidden');
-            document.getElementById('gen-geral').textContent = state.sensi.geral;
-            document.getElementById('gen-reddot').textContent = state.sensi.reddot;
-            document.getElementById('gen-mira2x').textContent = state.sensi.mira2x;
-            document.getElementById('gen-mira4x').textContent = state.sensi.mira4x;
-            document.getElementById('gen-dpi').textContent = state.lastDpi;
-            showToast('Nova sensi aleatória gerada!', 'success');
-        }
-
-        function copiarSensiGerada() {
-            const nome = state.lastFamosoNome || 'Zangão Trick';
-            const dpi = state.lastDpi || 850;
-            const txt = `${nome} - Geral: ${state.sensi.geral} | Red Dot: ${state.sensi.reddot} | 2x: ${state.sensi.mira2x} | 4x: ${state.sensi.mira4x} | DPI: ${dpi}`;
-            const ta = document.createElement('textarea');
-            ta.value = txt;
-            document.body.appendChild(ta);
-            ta.select();
-            try {
-                document.execCommand('copy');
-                showToast('Sensi copiada!', 'success');
-            } catch (e) {
-                showToast('Erro ao copiar', 'info');
-            }
-            document.body.removeChild(ta);
-        }
-
-        // Notificação Toast
-        function showToast(message, type = 'info') {
-            const container = document.getElementById('toast-container');
-            const toast = document.createElement('div');
-            const isOk = type === 'success';
-            toast.className = `toast-anim px-4 py-2.5 rounded-xl border text-xs font-semibold text-center shadow-2xl backdrop-blur-md ${
-                isOk
-                    ? 'bg-[#071A2F]/95 border-zt-cyan/50 text-sky-100'
-                    : 'bg-[#0A1322]/95 border-zt-border text-slate-300'
-            }`;
-            toast.textContent = message;
-            container.appendChild(toast);
-            setTimeout(() => {
-                toast.style.opacity = '0';
-                toast.style.transition = 'opacity 0.25s ease';
-                setTimeout(() => toast.remove(), 250);
-            }, 2200);
-        }
-
-        // Inicialização
-        let deferredPrompt = null;
-
-        window.addEventListener('beforeinstallprompt', (e) => {
-            e.preventDefault();
-            deferredPrompt = e;
-            const installBtn = document.getElementById('install-pwa-btn');
-            if (installBtn) {
-                installBtn.classList.remove('hidden');
-                installBtn.classList.add('flex');
-            }
-        });
-
-        async function instalarApp() {
-            if (!deferredPrompt) {
-                showToast('No Chrome: 3 pontinhos > Instalar app', 'info');
-                return;
-            }
-            deferredPrompt.prompt();
-            const { outcome } = await deferredPrompt.userChoice;
-            if (outcome === 'accepted') {
-                showToast('Zangão Trick instalado!', 'success');
-                const installBtn = document.getElementById('install-pwa-btn');
-                if (installBtn) {
-                    installBtn.classList.add('hidden');
-                    installBtn.classList.remove('flex');
-                }
-            }
-            deferredPrompt = null;
-        }
-
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('sw.js').catch(() => {});
-            });
-        }
-
-        window.addEventListener('resize', renderMaster);
-        document.getElementById('device-id').textContent = state.deviceId.slice(0, 9) + '...';
-        document.getElementById('hz-select').value = state.hz;
-        syncAllSliders();
-        renderQuickToggles();
-        updateBaseCmdStatus();
-        renderMaster();
-        setupMasterSwipe();
-        renderFamosos();
-        checkKeyAccess();
-    </script>
+paintSensi();
+paintAll();
+</script>
 </body>
 </html>
-```
