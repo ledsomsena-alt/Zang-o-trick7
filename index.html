@@ -211,7 +211,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
   </section>
 </div>
 
-<div id="banner" aria-live="polite"><div class="bn"><div class="z">Z</div><div><small>ZANGÃO / SYSTEM</small><p>sessão aberta neste celular</p></div><i></i></div></div>
+<div id="banner" aria-live="polite"><div class="bn"><div class="z">z</div><div><small>ZANGÃO / SYSTEM</small><p>sessão aberta neste celular</p></div><i></i></div></div>
 <div id="toast" role="status"></div>
 
 <script>
@@ -349,7 +349,6 @@ function paintList(sel, names, st){
 function paintAll(){
   paintList('#quick', QN, qs);
   paintList('#pings', PN, ps);
-  const n = qs.filter(Boolean).length + ps.filter(Boolean).length;
 }
 function setMaster(v){
   master = v;
