@@ -1,8 +1,8 @@
 {
-  "name": "Zangão Trick",
+  "name": "Zangão Trick — Painel",
   "short_name": "Zangão Trick",
-  "description": "Painel Zangão Trick",
-  "start_url": "./",
+  "description": "Painel de sensibilidade e otimização Zangão Trick",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
@@ -13,19 +13,7 @@
       "src": "zt-icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "zt-icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "zt-icon-maskable-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
+      "purpose": "any maskable"
     }
   ]
 }
